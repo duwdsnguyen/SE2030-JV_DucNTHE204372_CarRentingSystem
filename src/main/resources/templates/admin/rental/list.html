@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rentals</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Rentals</h1>
+
+<div th:replace="~{/fragments/admin_nav :: adminNav}"></div>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Car</th>
+        <th>Pickup</th>
+        <th>Return</th>
+        <th>Price/day</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="rental : ${rentals}">
+        <td th:text="${rental.carRenId}"></td>
+        <td th:text="${rental.customer.fullName}"></td>
+        <td th:text="${rental.car.carName}"></td>
+        <td th:text="${rental.pickupDate}"></td>
+        <td th:text="${rental.returnDate}"></td>
+        <td th:text="${rental.rentPrice}"></td>
+        <td th:text="${rental.status}"></td>
+        <td class="actions">
+            <form th:if="${rental.status.name() == 'PENDING'}"
+                  th:action="@{/admin/rentals/{id}/approve(id=${rental.carRenId})}"
+                  method="post" style="display:inline">
+                <button type="submit">Approve</button>
+            </form>
+            <form th:if="${rental.status.name() == 'PENDING'}"
+                  th:action="@{/admin/rentals/{id}/reject(id=${rental.carRenId})}"
+                  method="post" style="display:inline">
+                <button type="submit">Reject</button>
+            </form>
+            <form th:if="${rental.status.name() == 'RETURNING'}"
+                  th:action="@{/admin/rentals/{id}/approve-return(id=${rental.carRenId})}"
+                  method="post" style="display:inline">
+                <button type="submit">Approve return</button>
+            </form>
+            <form th:if="${rental.status.name() == 'RETURNING'}"
+                  th:action="@{/admin/rentals/{id}/not-received(id=${rental.carRenId})}"
+                  method="post" style="display:inline">
+                <button type="submit">Not received</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

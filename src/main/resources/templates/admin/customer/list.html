@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Customers</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Customers</h1>
+
+<div th:replace="~{/fragments/admin_nav :: adminNav}"></div>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Mobile</th>
+        <th>Birthday</th>
+        <th>Identity card</th>
+        <th>Licence number</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="customer : ${customers}">
+        <td th:text="${customer.customerId}"></td>
+        <td th:text="${customer.fullName}"></td>
+        <td th:text="${customer.mobile}"></td>
+        <td th:text="${customer.birthday}"></td>
+        <td th:text="${customer.identityCard}"></td>
+        <td th:text="${customer.licenceNumber}"></td>
+        <td class="actions">
+            <a th:href="@{/admin/customers/{id}/edit(id=${customer.customerId})}">Edit</a>
+            <form th:action="@{/admin/customers/{id}/delete(id=${customer.customerId})}" method="post" style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

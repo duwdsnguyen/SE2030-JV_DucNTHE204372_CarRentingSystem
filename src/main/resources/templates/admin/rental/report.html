@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rental Report</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Rental Report</h1>
+
+<form th:action="@{/admin/rentals/report}" method="get">
+    <div>
+        <label>Start date</label>
+        <input name="startDate" type="date" th:value="${startDate}">
+    </div>
+    <div>
+        <label>End date</label>
+        <input name="endDate" type="date" th:value="${endDate}">
+    </div>
+    <div class="actions">
+        <button type="submit">Filter</button>
+        <a th:href="@{/admin/rentals}">Back</a>
+    </div>
+</form>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Car</th>
+        <th>Pickup</th>
+        <th>Return</th>
+        <th>Price/day</th>
+        <th>Status</th>
+        <th>Rating</th>
+        <th>Comment</th>
+    </tr>
+    <tr th:each="rental : ${rentals}">
+        <td th:text="${rental.carRenId}"></td>
+        <td th:text="${rental.customer.fullName}"></td>
+        <td th:text="${rental.car.carName}"></td>
+        <td th:text="${rental.pickupDate}"></td>
+        <td th:text="${rental.returnDate}"></td>
+        <td th:text="${rental.rentPrice}"></td>
+        <td th:text="${rental.status}"></td>
+        <td th:text="${rental.review != null} ? ${rental.review.reviewStar} + ' ⭐' : '-'"></td>
+        <td th:text="${rental.review != null} ? ${rental.review.comment} : '-'"></td>
+    </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rental History</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Rental History</h1>
+
+<div th:replace="~{/fragments/customer_nav :: customerNav}"></div>
+
+<table>
+    <tr>
+        <th>Car</th>
+        <th>Pickup</th>
+        <th>Return</th>
+        <th>Price</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="rental : ${rentals}">
+        <td th:text="${rental.car.carName}"></td>
+        <td th:text="${rental.pickupDate}"></td>
+        <td th:text="${rental.returnDate}"></td>
+        <td th:text="${rental.rentPrice}"></td>
+        <td th:text="${rental.status}"></td>
+        <td>
+            <form th:if="${rental.status.name() == 'ACTIVE'}"
+                  th:action="@{/customer/rentals/{id}/return(id=${rental.carRenId})}"
+                  method="post" style="display:inline">
+                <button type="submit">Return car</button>
+            </form>
+            <span th:if="${rental.status.name() == 'REJECTED'}" style="color:#b91c1c;">
+                Rejected
+            </span>
+            <a th:if="${rental.status.name() == 'COMPLETED' and rental.review == null}"
+               th:href="@{/customer/reviews/create(carRenId=${rental.carRenId})}">Review</a>
+            <span th:if="${rental.status.name() == 'COMPLETED' and rental.review != null}">
+                Reviewed ⭐ <span th:text="${rental.review.reviewStar}"></span>
+            </span>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

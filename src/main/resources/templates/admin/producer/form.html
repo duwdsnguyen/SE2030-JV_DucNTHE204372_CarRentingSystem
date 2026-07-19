@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Producer Form</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1 th:text="${producer.producerId == null} ? 'Create Producer' : 'Edit Producer'"></h1>
+
+<form th:action="${producer.producerId == null} ? @{/admin/producers} : @{/admin/producers/{id}(id=${producer.producerId})}"
+      th:object="${producer}"
+      method="post">
+    <div>
+        <label>Producer name</label>
+        <input th:field="*{producerName}" placeholder="e.g. Toyota">
+        <span th:errors="*{producerName}"></span>
+    </div>
+    <div>
+        <label>Address</label>
+        <input th:field="*{address}" placeholder="Company address">
+        <span th:errors="*{address}"></span>
+    </div>
+    <div>
+        <label>Country</label>
+        <input th:field="*{country}" placeholder="e.g. Japan">
+        <span th:errors="*{country}"></span>
+    </div>
+
+    <div class="actions">
+        <button type="submit">Save</button>
+        <a th:href="@{/admin/producers}">Back</a>
+    </div>
+</form>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Producers</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Producers</h1>
+
+<div th:replace="~{/fragments/admin_nav :: adminNav}"></div>
+<div class="actions">
+    <a th:href="@{/admin/producers/create}">Create producer</a>
+</div>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Address</th>
+        <th>Country</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="producer : ${producers}">
+        <td th:text="${producer.producerId}"></td>
+        <td th:text="${producer.producerName}"></td>
+        <td th:text="${producer.address}"></td>
+        <td th:text="${producer.country}"></td>
+        <td class="actions">
+            <a th:href="@{/admin/producers/{id}/edit(id=${producer.producerId})}">Edit</a>
+            <form th:action="@{/admin/producers/{id}/delete(id=${producer.producerId})}" method="post" style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

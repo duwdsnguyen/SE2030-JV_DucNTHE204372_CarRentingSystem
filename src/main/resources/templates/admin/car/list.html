@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cars</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Cars</h1>
+
+<div th:replace="~{/fragments/admin_nav :: adminNav}"></div>
+<div class="actions">
+    <a th:href="@{/admin/cars/create}">Create car</a>
+</div>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Year</th>
+        <th>Color</th>
+        <th>Capacity</th>
+        <th>Price/day</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="car : ${cars}">
+        <td th:text="${car.carId}"></td>
+        <td th:text="${car.carName}"></td>
+        <td th:text="${car.carModelYear}"></td>
+        <td th:text="${car.color}"></td>
+        <td th:text="${car.capacity}"></td>
+        <td th:text="${car.rentPrice}"></td>
+        <td th:text="${car.status}"></td>
+        <td class="actions">
+            <a th:href="@{/admin/cars/{id}/edit(id=${car.carId})}">Edit</a>
+            <form th:action="@{/admin/cars/{id}/delete(id=${car.carId})}" method="post" style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

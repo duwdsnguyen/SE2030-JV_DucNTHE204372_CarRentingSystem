@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Review</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Review</h1>
+
+<form th:action="@{/customer/reviews}" th:object="${review}" method="post">
+    <input th:field="*{carRenId}" type="hidden">
+    <div>
+        <input th:field="*{reviewStar}" type="number" min="1" max="5" placeholder="Stars">
+        <span th:errors="*{reviewStar}"></span>
+    </div>
+    <div>
+        <textarea th:field="*{comment}" placeholder="Comment"></textarea>
+        <span th:errors="*{comment}"></span>
+    </div>
+
+    <button type="submit">Save</button>
+</form>
+
+<a th:href="@{/customer/rentals}">Back</a>
+</body>
+</html>

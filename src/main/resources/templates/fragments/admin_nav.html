@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="adminNav">
+    <a th:href="@{/admin/cars}">Cars</a>
+    <a th:href="@{/admin/producers}">Producers</a>
+    <a th:href="@{/admin/customers}">Customers</a>
+    <a th:href="@{/admin/rentals}">Rentals</a>
+    <a th:href="@{/admin/rentals/report}">Report</a>
+    <a th:href="@{/auth/logout}">Logout</a>
+</nav>
+</body>
+</html>

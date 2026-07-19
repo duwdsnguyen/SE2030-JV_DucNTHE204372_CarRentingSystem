@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rent Car</title>
+
+    <style>
+        .form-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: grid;
+            gap: 1.25rem;
+        }
+        .section-label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #6b7280;
+            margin: 0 0 8px;
+        }
+        .car-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+        .car-option:hover {
+            border-color: #2563eb;
+        }
+        .car-info {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .car-price {
+            color: #2563eb;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .date-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #6b7280;
+            margin-bottom: 6px;
+        }
+        .divider {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 0;
+        }
+        .form-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .car-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 8px;
+            /* quan trọng: label phải là block */
+            display: flex;
+            width: 100%;
+        }
+
+        .car-option:has(input:checked) {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+    </style>
+</head>
+<body>
+<h1>Rent a Car</h1>
+
+<form th:action="@{/customer/rentals}" th:object="${rental}" method="post" class="form-card">
+
+    <div th:each="car : ${cars}">
+        <label class="car-option">
+            <input type="radio" name="carId" th:value="${car.carId}">
+            <div class="car-info">
+                <span th:text="${car.carName}"></span>
+                <span class="car-price" th:text="${car.rentPrice} + ' ₫/day'"></span>
+            </div>
+        </label>
+    </div>
+
+    <hr class="divider">
+
+    <div class="date-row">
+        <div class="field">
+            <label>Pickup date</label>
+            <input th:field="*{pickupDate}" type="date">
+            <span th:errors="*{pickupDate}" style="color:#b91c1c; font-size:13px;"></span>
+        </div>
+        <div class="field">
+            <label>Return date</label>
+            <input th:field="*{returnDate}" type="date">
+            <span th:errors="*{returnDate}" style="color:#b91c1c; font-size:13px;"></span>
+            <span th:errors="*{returnDateAfterPickupDate}" style="color:#b91c1c; font-size:13px;"></span>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit">Rent</button>
+        <a th:href="@{/customer/cars}">Back to cars</a>
+    </div>
+
+</form>
+</body>
+</html>

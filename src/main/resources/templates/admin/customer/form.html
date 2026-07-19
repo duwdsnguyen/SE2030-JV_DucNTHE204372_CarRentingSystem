@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Form</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Edit Customer</h1>
+
+<form th:action="@{/admin/customers/{id}(id=${customer.customerId})}" th:object="${customer}" method="post">
+    <input th:field="*{accountId}" type="hidden">
+    <div>
+        <label>Full name</label>
+        <input th:field="*{fullName}" placeholder="Full name">
+        <span th:errors="*{fullName}"></span>
+    </div>
+    <div>
+        <label>Mobile</label>
+        <input th:field="*{mobile}" placeholder="Phone number">
+        <span th:errors="*{mobile}"></span>
+    </div>
+    <div>
+        <label>Birthday</label>
+        <input id="birthday" name="birthday" type="date"
+               th:value="${customer.birthday == null ? '' : #temporals.format(customer.birthday, 'yyyy-MM-dd')}">
+        <span th:errors="*{birthday}"></span>
+    </div>
+    <div>
+        <label>Identity card</label>
+        <input th:field="*{identityCard}" placeholder="Identity card number">
+        <span th:errors="*{identityCard}"></span>
+    </div>
+    <div>
+        <label>Licence number</label>
+        <input th:field="*{licenceNumber}" placeholder="Driving licence number">
+        <span th:errors="*{licenceNumber}"></span>
+    </div>
+    <div>
+        <label>Licence date</label>
+        <input id="licenceDate" name="licenceDate" type="date"
+               th:value="${customer.licenceDate == null ? '' : #temporals.format(customer.licenceDate, 'yyyy-MM-dd')}">
+        <span th:errors="*{licenceDate}"></span>
+    </div>
+
+    <div class="actions">
+        <button type="submit">Save</button>
+        <a th:href="@{/admin/customers}">Back</a>
+    </div>
+</form>
+</body>
+</html>

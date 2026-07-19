@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Form</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1 th:text="${car.carId == null} ? 'Create Car' : 'Edit Car'"></h1>
+
+<form th:action="${car.carId == null} ? @{/admin/cars} : @{/admin/cars/{id}(id=${car.carId})}"
+      th:object="${car}"
+      method="post">
+    <div>
+        <label>Car name</label>
+        <input th:field="*{carName}" placeholder="Car name">
+        <span th:errors="*{carName}"></span>
+    </div>
+    <div>
+        <label>Model year</label>
+        <input th:field="*{carModelYear}" type="number" placeholder="e.g. 2022">
+        <span th:errors="*{carModelYear}"></span>
+    </div>
+    <div>
+        <label>Color</label>
+        <input th:field="*{color}" placeholder="e.g. White">
+        <span th:errors="*{color}"></span>
+    </div>
+    <div>
+        <label>Capacity</label>
+        <input th:field="*{capacity}" type="number" placeholder="Number of seats">
+        <span th:errors="*{capacity}"></span>
+    </div>
+    <div>
+        <label>Description</label>
+        <textarea th:field="*{description}" placeholder="Car description"></textarea>
+        <span th:errors="*{description}"></span>
+    </div>
+    <div>
+        <label>Import date</label>
+        <input id="importDate" name="importDate" type="date"
+               th:value="${car.importDate == null ? '' : #temporals.format(car.importDate, 'yyyy-MM-dd')}">
+        <span th:errors="*{importDate}"></span>
+    </div>
+    <div>
+        <label>Producer</label>
+        <select th:field="*{producerId}">
+            <option value="">Select producer</option>
+            <option th:each="producer : ${producers}"
+                    th:value="${producer.producerId}"
+                    th:text="${producer.producerName}">
+            </option>
+        </select>
+        <span th:errors="*{producerId}"></span>
+    </div>
+    <div>
+        <label>Rent price (per day)</label>
+        <input th:field="*{rentPrice}" type="number" step="0.01" placeholder="e.g. 500000">
+        <span th:errors="*{rentPrice}"></span>
+    </div>
+    <div>
+        <label>Status</label>
+        <select th:field="*{status}">
+            <option value="AVAILABLE">Available</option>
+            <option value="RENTED">Rented</option>
+            <option value="MAINTENANCE">Maintenance</option>
+        </select>
+        <span th:errors="*{status}"></span>
+    </div>
+
+    <div class="actions">
+        <button type="submit">Save</button>
+        <a th:href="@{/admin/cars}">Back</a>
+    </div>
+</form>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Register</h1>
+
+<form th:action="@{/auth/register}" th:object="${register}" method="post">
+    <div>
+        <label for="accountName">Account name</label>
+        <input th:field="*{accountName}" placeholder="Account name">
+        <span th:errors="*{accountName}"></span>
+    </div>
+    <div>
+        <label for="email">Email</label>
+        <input th:field="*{email}" type="email" placeholder="Email">
+        <span th:errors="*{email}"></span>
+    </div>
+    <div>
+        <label for="password">Password</label>
+        <input th:field="*{password}" type="password" placeholder="Password">
+        <span th:errors="*{password}"></span>
+    </div>
+    <div>
+        <label for="fullName">Full name</label>
+        <input th:field="*{fullName}" placeholder="Full name">
+        <span th:errors="*{fullName}"></span>
+    </div>
+    <div>
+        <label for="mobile">Mobile</label>
+        <input th:field="*{mobile}" placeholder="Mobile">
+        <span th:errors="*{mobile}"></span>
+    </div>
+    <div>
+        <label for="birthday">Birthday</label>
+        <input id="birthday" name="birthday" type="date" th:value="${register.birthday == null ? '' : #temporals.format(register.birthday, 'yyyy-MM-dd')}">
+        <span th:errors="*{birthday}"></span>
+    </div>
+    <div>
+        <label for="identityCard">Identity card</label>
+        <input th:field="*{identityCard}" placeholder="Identity card">
+        <span th:errors="*{identityCard}"></span>
+    </div>
+    <div>
+        <label for="licenceNumber">Licence number</label>
+        <input th:field="*{licenceNumber}" placeholder="Licence number">
+        <span th:errors="*{licenceNumber}"></span>
+    </div>
+    <div>
+        <label for="licenceDate">Licence date</label>
+        <input id="licenceDate" name="licenceDate" type="date" th:value="${register.licenceDate == null ? '' : #temporals.format(register.licenceDate, 'yyyy-MM-dd')}">
+        <span th:errors="*{licenceDate}"></span>
+    </div>
+
+    <button type="submit">Register</button>
+</form>
+
+<a th:href="@{/auth/login}">Login</a>
+</body>
+</html>
